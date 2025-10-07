@@ -1,0 +1,6 @@
+CREATE TABLE PACIENTE (
+    CODIGO           NUMBER(19)      PRIMARY KEY,
+    NOME             VARCHAR2(150)   NOT NULL,
+    CPF              VARCHAR2(11)    NOT NULL UNIQUE,
+    DATA_NASCIMENTO  DATE            NOT NULL
+);

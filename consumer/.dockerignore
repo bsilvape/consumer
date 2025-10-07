@@ -1,0 +1,8 @@
+.build/
+.gradle/
+.git/
+.gitignore
+**/*.iml
+**/.idea/
+**/build/
+**/out/

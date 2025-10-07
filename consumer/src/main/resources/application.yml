@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: consumer
+  profiles:
+    active: ${APP_PROFILE:default}
+
+  datasource:
+    url: jdbc:oracle:thin:@//${ORACLE_HOST:localhost}:${ORACLE_PORT:1521}/${ORACLE_SERVICE:XEPDB1}
+    username: ${ORACLE_USERNAME:CONSUMER}
+    password: ${ORACLE_PASSWORD:consumer123}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    schemas: CONSUMER
+    default-schema: CONSUMER
+
+logging:
+  level:
+    root: INFO
+    org.apache.kafka: INFO
+    org.hibernate.SQL: DEBUG
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  group-id: ${KAFKA_GROUP_ID:consumer-paciente}
+  topic:
+    paciente: ${KAFKA_TOPIC_PACIENTE:paciente.events}
